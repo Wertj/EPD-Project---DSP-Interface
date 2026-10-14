@@ -4,7 +4,7 @@
 #include <SD.h>
 #include <SerialFlash.h>
 
-// GUItool: begin automatically generated code
+// GUItool: begin automatically generated code 
 AudioInputUSB            usb1;           //xy=249,582
 AudioFilterBiquad        eq_R2;          //xy=528,766
 AudioFilterBiquad        eq_L1;          //xy=531,437
@@ -49,10 +49,11 @@ AudioConnection          patchCord21(mixer1, fft);
 AudioControlSGTL5000     sgtl5000_1;     //xy=626,183
 // GUItool: end automatically generated code
 
-
+//Audio Filter Pointers!
 AudioFilterBiquad *FilterBanks_L[6] = {&eq_L1, &eq_L2, &eq_L3, &eq_L4, &eq_L5, &eq_L6};
 AudioFilterBiquad *FilterBanks_R[6] = {&eq_R1, &eq_R2, &eq_R3, &eq_R4, &eq_R5, &eq_R6};
 
+//Fixed Frequency Bands (I could change this but I don't wanna...
 float filter_bands[] = 
 {25.0, 40.0, 50.0, 68.0, 90.0, 128.0, 160.0, 200.0, 
 260.0, 350.0, 450.0, 600.0, 780.0, 1000.0, 1300.0, 1750.0, 
@@ -88,12 +89,14 @@ void setPeakingEQ(AudioFilterBiquad& filter, uint32_t stage, float frequency, fl
   filter.setCoefficients(stage, coeff);
 }
 
+// Filter Preset Object
 class Filter_Preset 
 {
-  private : 
+  private : // 24 Bands of Q and Gain
     float gain[24] = {0.0};
     float q[24] = {0.0};
   public :
+    //Constructor is useless because the values are already normaled. 
     Filter_Preset() {
     }
     void update (short band, float gain, float q) {
@@ -106,4 +109,4 @@ class Filter_Preset
     float Q(short band) {
       return q[band];
     }
-}
+};
