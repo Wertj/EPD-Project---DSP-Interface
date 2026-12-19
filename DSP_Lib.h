@@ -25,6 +25,9 @@ AudioFilterBiquad        eq_R5;          //xy=536,875
 AudioMixer4              mixer1;         //xy=681,322
 AudioOutputUSB           usb2;           //xy=752,799
 AudioAnalyzeFFT1024      fft;            //xy=876,323
+AudioAmplifier           ampL;
+AudioAmplifier           ampR;
+AudioOutputI2S2          pcm5102;
 AudioConnection          patchCord1(usb1, 0, amp1, 0);
 AudioConnection          patchCord2(usb1, 0, peak_L, 0);
 AudioConnection          patchCord3(usb1, 0, eq_L1, 0);
@@ -46,6 +49,11 @@ AudioConnection          patchCord18(eq_L5, eq_L6);
 AudioConnection          patchCord19(eq_L3, eq_L4);
 AudioConnection          patchCord20(eq_R5, eq_R6);
 AudioConnection          patchCord21(mixer1, fft);
+AudioConnection          patchCord22(eq_L6, 0, ampL, 0);
+AudioConnection          patchCord23(eq_R6, 1, ampR, 0);
+AudioConnection          patchCord24(ampL, 0, pcm5102, 0);
+AudioConnection          patchCord25(ampR, 1, pcm5102, 1);
+
 AudioControlSGTL5000     sgtl5000_1;     //xy=626,183
 // GUItool: end automatically generated code
 
